@@ -21,15 +21,12 @@ ARG PRIVOXY_VERSION=4.2.0
 # Download and build Privoxy based on source
 WORKDIR /usr/src
 RUN if [ "$BUILD_SOURCE" = "sourceforge" ]; then \
-        curl -L "https://sourceforge.net/projects/ijbswa/files/Sources/${PRIVOXY_VERSION}%20%28stable%29/privoxy-${PRIVOXY_VERSION}-stable-src.tar.gz" -o privoxy.tar.gz && \
+        curl -fL "https://sourceforge.net/projects/ijbswa/files/Sources/${PRIVOXY_VERSION}%20%28stable%29/privoxy-${PRIVOXY_VERSION}-stable-src.tar.gz" -o privoxy.tar.gz && \
         tar xzf privoxy.tar.gz && \
         cd privoxy-${PRIVOXY_VERSION}-stable; \
     else \
-        curl -H "Cookie: Please_let_me_pass=1" \
-            "https://www.privoxy.org/gitweb/?p=privoxy.git;a=snapshot;h=HEAD;sf=tgz" \
-            -o privoxy.tar.gz && \
-        tar xzf privoxy.tar.gz && \
-        cd privoxy-HEAD-*; \
+        git clone https://www.privoxy.org/git/privoxy.git privoxy-src && \
+        cd privoxy-src; \
     fi && \
     autoheader && \
     autoconf && \
